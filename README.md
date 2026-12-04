@@ -1,89 +1,13 @@
-# 🩺 Diabetes Prediction & Clinical Diagnostics Web App
+# Legacy Streamlit Prototypes (`Streamlit_Projects`)
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.31+-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.6+-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+Early single-app prototype repository containing a Streamlit diabetes risk prediction interface backed by a pickled Scikit-Learn model.
 
-An interactive clinical machine learning web application that predicts diabetes risk probabilities based on diagnostic biomarkers (PIMA Indian Diabetes data features), delivering instant risk stratification and visual health telemetry.
+> **Status / Archival Notice:** Superseded by [`cardio-pulse-diagnostics`](https://github.com/anurag004-coder/cardio-pulse-diagnostics) (zero-leakage 6-model benchmark with PCA, SHAP, LIME, and reproducible `run_pipeline.py`). Consider archiving this repository after review: training code is absent (`trained_model.sav` only), `pandas` is missing from `requirements.txt`, and model loading uses unverified `pickle`.
 
----
+## Contents (one-line per app)
 
-## 🌟 Key Features
-
-- **Multi-Parameter Diagnostic Ingestion:** Interactive clinical inputs for 8 vital biomarkers:
-  - Pregnancies
-  - Glucose Concentration ($mg/dL$)
-  - Blood Pressure ($mm\ Hg$)
-  - Triceps Skinfold Thickness ($mm$)
-  - 2-Hour Serum Insulin ($mu\ U/ml$)
-  - Body Mass Index (BMI, $weight\ in\ kg / (height\ in\ m)^2$)
-  - Diabetes Pedigree Function (DPF, genetic risk score)
-  - Age (years)
-- **Real-Time Classification & Probability Estimation:** Generates instant diagnostic predictions with continuous calibrated probability scores ($0\% - 100\%$).
-- **Risk Stratification Tiers:**
-  - 🟢 **Low Risk:** $< 30\%$
-  - 🟡 **Moderate Risk:** $30\% - 70\%$
-  - 🔴 **High Risk:** $\ge 70\%$
-- **Visual Health Telemetry:** Dynamic bar chart telemetry rendering patient biomarker distributions and real-time KPI metrics.
-- **Sub-50ms Cached Inference:** Model deserialization cached using Streamlit's `@st.cache_resource` decorator for high-performance responsiveness.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-- **Core Language:** Python 3.11+
-- **Machine Learning:** Scikit-Learn (Supervised Classification Pipeline)
-- **Model Serialization:** Pickle (`trained_model.sav`)
-- **Data Manipulation:** NumPy, Pandas
-- **Frontend & Deployment:** Streamlit (Wide-layout interactive GUI)
-
----
-
-## 📁 Repository Structure
-
-```text
-Streamlit_Projects/
-├── app.py              # Main Streamlit web application & UI logic
-├── trained_model.sav   # Pre-trained Scikit-Learn classification model
-├── requirements.txt    # Production dependencies
-├── .devcontainer/      # VS Code remote container configuration
-└── README.md           # Project documentation
-```
-
----
-
-## 🚀 Quickstart: Run Locally
-
-### 1. Clone the Repository
-```bash
-git clone https://github.com/anurag004-coder/Streamlit_Projects.git
-cd Streamlit_Projects
-```
-
-### 2. Create Virtual Environment & Install Dependencies
-```bash
-python -m venv venv
-# On Windows:
-.\venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
-
-pip install -r requirements.txt
-```
-
-### 3. Launch the Application
-```bash
-streamlit run app.py
-```
-
-Open your browser to `http://localhost:8501`.
-
----
-
-## 👨‍💻 Author
-
-**Anurag Ashu**  
-- **GitHub:** [@anurag004-coder](https://github.com/anurag004-coder)  
-- **LinkedIn:** [anurag-ashu](https://www.linkedin.com/in/anurag-ashu-834837263)  
-- **Portfolio:** [portfolio-website-anurag.vercel.app](https://portfolio-website-anurag.vercel.app/)
+| File | Summary | Status / Note |
+|---|---|---|
+| [`app.py`](./app.py) | Streamlit UI for PIMA Diabetes risk scoring over 8 numeric clinical inputs via `trained_model.sav`. | Prototype only; relies on pickled Scikit-Learn `1.6.1` artifact without bundled training script or evaluation split. |
+| [`trained_model.sav`](./trained_model.sav) | Pre-serialized Scikit-Learn binary classifier (`27.6 KB`). | Legacy pickle artifact; load only from trusted commits. |
+| [`requirements.txt`](./requirements.txt) | Minimal dependencies (`streamlit`, `numpy`, `scikit-learn==1.6.1`). | Missing `pandas` import used on line 5 of `app.py`. |
